@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Squad | Good food. Better together.</title>
+<style>
+:root{--orange:#f15a24;--orange2:#ff7a45;--ink:#251b2b;--muted:#756d75;--cream:#fff8f2;--line:#eee5df;--green:#20845a;--shadow:0 14px 38px rgba(47,25,14,.09)}
+*{box-sizing:border-box}body{margin:0;background:#f7f4f1;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:1180px;margin:auto;min-height:100vh;background:#fff}
+header{background:var(--orange);color:white;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.5px}.logo{width:42px;height:42px;border-radius:13px;background:#fff;color:var(--orange);display:grid;place-items:center;font-size:23px}
+.campus{font-size:13px;background:#ffffff25;border:1px solid #ffffff55;padding:9px 13px;border-radius:99px}
+main{padding:28px 5% 50px}.hero{background:linear-gradient(115deg,#fff0e7,#fff9f4);border:1px solid #ffe0cf;border-radius:22px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:24px}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.08;letter-spacing:-1.5px;margin:8px 0}.hero p{color:#665c62;margin:0;max-width:580px;line-height:1.55}.hero-mark{font-size:75px;filter:drop-shadow(0 8px 8px #d78c6c55)}
+.tabs{display:flex;gap:9px;margin:0 0 22px;flex-wrap:wrap}.tab{padding:12px 18px;border-radius:12px;background:#f4f1ef;color:#655d64;font-weight:750}.tab.active{background:var(--ink);color:white}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:10px 0 16px}.section-head h2{font-size:23px;margin:0;letter-spacing:-.6px}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.pill{font-size:11px;font-weight:800;padding:6px 10px;border-radius:99px;background:#e8f6ee;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden;box-shadow:0 4px 16px #241b2b08}.food-art{height:145px;display:grid;place-items:center;font-size:70px;background:linear-gradient(135deg,#fff0e4,#ffe1ce)}.food-art.burger{background:linear-gradient(135deg,#fff3d9,#f7dfb2)}.card-body{padding:17px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.card h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:13px}.price{font-size:22px;font-weight:850;color:var(--orange);margin:10px 0 2px}.progress{height:9px;border-radius:99px;background:#f1ece8;overflow:hidden;margin:10px 0 7px}.progress span{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .25s}.btn{background:var(--orange);color:white;font-weight:800;padding:12px 16px;border-radius:11px;transition:.15s}.btn:hover{background:#dc4817;transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.btn.secondary{background:#f4efeb;color:var(--ink)}.btn.dark{background:var(--ink)}.full{width:100%;margin-top:12px}
+.reward{margin-top:18px;padding:17px 20px;border-radius:16px;background:#fff1e8;border:1px solid #ffddca;display:flex;gap:13px;align-items:center}.reward-icon{font-size:30px}.reward strong{display:block}.reward small{color:#75635b;line-height:1.5}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;box-shadow:var(--shadow);max-width:800px}.panel h2{margin:0 0 5px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:750}.field select,.field input{padding:12px;border:1px solid #ded5cf;border-radius:10px;background:white;color:var(--ink);width:100%}
+.matches{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}.match{border:1px solid var(--line);border-radius:13px;padding:15px}.avatar{width:38px;height:38px;border-radius:50%;background:#ffeadf;display:grid;place-items:center;font-weight:800;color:var(--orange);margin-bottom:9px}
+.summary{background:#faf7f4;border-radius:14px;padding:16px;margin-top:15px}.summary-line{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}.total{font-weight:850;font-size:19px;border-top:1px solid #e7ded8;margin-top:7px;padding-top:12px}
+.hidden{display:none!important}.notice{margin-top:13px;padding:12px 14px;border-radius:11px;background:#eaf7ef;color:#176a45;font-size:13px;font-weight:650}.step{display:flex;gap:12px;align-items:flex-start;margin:14px 0}.step-num{flex:none;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:#ffeadf;color:var(--orange);font-weight:850}
+footer{border-top:1px solid var(--line);padding:18px 5%;font-size:12px;color:#81777e;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal-back{position:fixed;inset:0;background:#1b1420a8;display:grid;place-items:center;padding:18px;z-index:10}.modal{background:white;border-radius:18px;padding:25px;max-width:450px;width:100%;box-shadow:var(--shadow)}.modal h2{margin-top:0}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.hero{padding:22px}.hero-mark{font-size:48px}.grid{grid-template-columns:1fr}.matches{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}main{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">✦</div><span>Campus Squad</span></div>
+  <div class="campus">📍 NIT Jalandhar Campus <b>⌄</b></div>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="eyebrow">A smarter way to order on campus</div><h1>Good food.<br>Better together.</h1><p>Join a nearby restaurant drop with other students, or find someone who wants to split the same dish. Your order, your choice.</p></div>
+    <div class="hero-mark">🍕</div>
+  </section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="drops">👥 Squad Drops</button>
+    <button class="tab" data-tab="half">🍕 Find a Half</button>
+    <button class="tab" data-tab="orders">📦 My Activity</button>
+  </nav>
+
+  <section id="drops">
+    <div class="section-head"><div><h2>Open restaurant drops</h2><p>Choose a restaurant and join its 15-minute ordering window.</p></div><span class="pill">● 2 active drops</span></div>
+    <div class="grid">
+      <article class="card">
+        <div class="food-art">🍕</div>
+        <div class="card-body">
+          <div class="row"><h3>Pizza Hub</h3><span class="pill">Open now</span></div>
+          <div class="muted">Pizza · 12 min remaining · Campus drop #101</div>
+          <div class="price">₹135 <span class="muted">/ indicative per person</span></div>
+          <div class="row muted"><span id="pizza-count">2 of 4 orders joined</span><b id="pizza-percent">50%</b></div>
+          <div class="progress"><span id="pizza-bar" style="width:50%"></span></div>
+          <button class="btn full" id="join-pizza">Join this drop</button>
+        </div>
+      </article>
+      <article class="card">
+        <div class="food-art burger">🍔</div>
+        <div class="card-body">
+          <div class="row"><h3>Burger Corner</h3><span class="pill">Open now</span></div>
+          <div class="muted">Burgers & wraps · 8 min remaining · Campus drop #102</div>
+          <div class="price">₹120 <span class="muted">/ indicative per person</span></div>
+          <div class="row muted"><span id="burger-count">1 of 4 orders joined</span><b id="burger-percent">25%</b></div>
+          <div class="progress"><span id="burger-bar" style="width:25%"></span></div>
+          <button class="btn full" id="join-burger">Join this drop</button>
+        </div>
+      </article>
+    </div>
+    <div class="reward"><div class="reward-icon">🎁</div><div><strong>Squad reward</strong><small>Proposed concept: when four paid orders complete a drop, each participant receives ₹10 off their next order. Reward rules would need Swiggy approval.</small></div></div>
+  </section>
+
+  <section id="half" class="hidden">
+    <div class="section-head"><div><h2>Find a Half</h2><p>Want a dish but not the whole portion? Find another student with the same craving.</p></div><span class="pill">Opt-in matching</span></div>
+    <div class="panel">
+      <div class="eyebrow">Dish matching</div><h2>What would you like to split?</h2>
+      <p class="muted">Choose an item to see example campus matches.</p>
+      <div class="field"><label for="dish">Select a dish</label><select id="dish"><option>Margherita Pizza</option><option>Paneer Pizza</option><option>Veg Burger Combo</option><option>White Sauce Pasta</option><option>Garlic Bread Combo</option></select></div>
+      <div class="matches">
+        <div class="match"><div class="avatar">A</div><b>Student A</b><div class="muted">Wants the same dish · Campus verified (demo)</div><span class="pill">Potential match</span></div>
+        <div class="match"><div class="avatar">B</div><b>Student B</b><div class="muted">Wants the same dish · Campus verified (demo)</div><span class="pill">Potential match</span></div>
+      </div>
+      <p class="muted">Example profiles only. In a real service, both students would review the item, price and split terms before confirming.</p>
+      <button class="btn" id="request-half">Request a split</button>
+      <div id="half-notice" class="notice hidden"></div>
+    </div>
+  </section>
+
+  <section id="orders" class="hidden">
+    <div class="section-head"><div><h2>My activity</h2><p>Your simulated orders and split requests appear here.</p></div></div>
+    <div class="panel" id="activity-empty"><h2>Nothing here yet</h2><p class="muted">Join a Squad Drop or request a dish split to see your activity.</p></div>
+    <div class="panel hidden" id="activity-card"><div class="eyebrow">Your demo activity</div><h2 id="activity-title">Squad Drop</h2><p id="activity-desc" class="muted"></p><div class="summary"><div class="summary-line"><span>Status</span><b id="activity-status">Joined</b></div><div class="summary-line"><span>Payment</span><b>Not processed (demo)</b></div></div></div>
+  </section>
+</main>
+<footer><span>Campus Squad · Student concept prototype</span><span>Demo only — no live Swiggy connection, payments or real student accounts.</span></footer>
+</div>
+
+<div class="modal-back hidden" id="order-modal">
+  <div class="modal">
+    <div class="eyebrow">Review your order</div><h2 id="modal-title">Join Pizza Hub drop</h2>
+    <p class="muted">Choose a sample item and review your individual bill. This is a simulation only.</p>
+    <div class="field"><label for="item">Your item</label><select id="item"><option value="129">Margherita Pizza — ₹129</option><option value="149">Paneer Pizza — ₹149</option><option value="99">Garlic Bread — ₹99</option></select></div>
+    <div class="summary"><div class="summary-line"><span>Item subtotal</span><b id="subtotal">₹129</b></div><div class="summary-line"><span>Delivery / fees</span><b>Shown as estimate only</b></div><div class="summary-line total"><span>Estimated item total</span><span id="total">₹129</span></div></div>
+    <div class="field"><label for="student-name">Demo name (optional)</label><input id="student-name" placeholder="e.g. Student 01"></div>
+    <button class="btn full" id="confirm-order">Confirm demo order</button>
+    <button class="btn secondary full" id="close-modal">Go back</button>
+    <p class="muted" style="font-size:11px">No money will be charged. This button only updates the prototype.</p>
+  </div>
+</div>
+<script>
+let currentRestaurant="Pizza Hub", activity=null, pizzaJoined=false, burgerJoined=false;
+const $=id=>document.getElementById(id);
+function setTab(name){
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+ ["drops","half","orders"].forEach(id=>$(id).classList.toggle("hidden",id!==name));
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+function openOrder(restaurant){
+ currentRestaurant=restaurant;
+ $("modal-title").textContent="Join "+restaurant+" drop";
+ $("order-modal").classList.remove("hidden");
+}
+$("join-pizza").onclick=()=>openOrder("Pizza Hub");
+$("join-burger").onclick=()=>openOrder("Burger Corner");
+$("close-modal").onclick=()=>$("order-modal").classList.add("hidden");
+$("item").onchange=()=>{$("subtotal").textContent="₹"+$("item").value;$("total").textContent="₹"+$("item").value;};
+$("confirm-order").onclick=()=>{
+ if(currentRestaurant==="Pizza Hub"){
+  if(pizzaJoined){alert("You have already joined this demo drop.");return;}
+  pizzaJoined=true;updateDrop("pizza",3);$("join-pizza").textContent="Joined ✓";$("join-pizza").disabled=true;
+ }else{
+  if(burgerJoined){alert("You have already joined this demo drop.");return;}
+  burgerJoined=true;updateDrop("burger",2);$("join-burger").textContent="Joined ✓";$("join-burger").disabled=true;
+ }
+ const itemName=$("item").selectedOptions[0].textContent;
+ activity={title:currentRestaurant+" · Squad Drop",desc:"You joined with "+itemName+". Your order is simulated and no payment was taken.",status:"Joined — awaiting drop completion"};
+ $("activity-empty").classList.add("hidden");$("activity-card").classList.remove("hidden");
+ $("activity-title").textContent=activity.title;$("activity-desc").textContent=activity.desc;$("activity-status").textContent=activity.status;
+ $("order-modal").classList.add("hidden");
+ alert("Demo order confirmed! Your order has been added to the squad progress.");
+};
+function updateDrop(which,count){
+ const pct=count*25;
+ $(which+"-count").textContent=count+" of 4 orders joined";
+ $(which+"-percent").textContent=pct+"%";
+ $(which+"-bar").style.width=pct+"%";
+ if(count===4){$(which+"-count").textContent="4 of 4 · Squad filled!";$(which+"-percent").textContent="100%";}
+}
+$("request-half").onclick=()=>{
+ const dish=$("dish").value;
+ $("half-notice").textContent="Your request for "+dish+" has been simulated. No real student has been contacted.";
+ $("half-notice").classList.remove("hidden");
+ activity={title:"Find a Half · "+dish,desc:"You requested a split for "+dish+". This is a simulated matching request.",status:"Request created — demo only"};
+ $("activity-empty").classList.add("hidden");$("activity-card").classList.remove("hidden");
+ $("activity-title").textContent=activity.title;$("activity-desc").textContent=activity.desc;$("activity-status").textContent=activity.status;
+};
+$("order-modal").addEventListener("click",e=>{if(e.target===$("order-modal"))$("order-modal").classList.add("hidden")});
+</script>
+</body>
+</html>
